@@ -92,3 +92,6 @@ fastlane/test_output
 iOSInjectionProject/
 
 .swiftpm
+
+# Library package: consumers resolve their own versions
+/Package.resolved
