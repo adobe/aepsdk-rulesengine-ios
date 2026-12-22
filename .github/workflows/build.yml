@@ -20,6 +20,7 @@ jobs:
   build:
 
     runs-on: xcode-27
+    timeout-minutes: 60
 
     steps:
     - uses: actions/checkout@v4
@@ -43,14 +44,28 @@ jobs:
     - name: Build
       run: make build
 
+    - name: List simulators
+      run: xcrun simctl list devices available
+
     - name: Preboot iOS simulator
       run: |
         UDID=$(xcrun simctl list devices "iOS 27.0" available | grep -m1 -E "^ +iPhone 18 Pro \(" | grep -oE "[0-9A-F-]{36}")
         xcrun simctl boot "$UDID"
         xcrun simctl bootstatus "$UDID"
 
-    - name: Run tests
-      run: make test
+    - name: Run iOS tests
+      timeout-minutes: 20
+      run: make unit-test-ios
+
+    - name: Preboot tvOS simulator
+      run: |
+        UDID=$(xcrun simctl list devices "tvOS 27.0" available | grep -m1 -E "^ +Apple TV 4K \(3rd generation\) \(" | grep -oE "[0-9A-F-]{36}")
+        xcrun simctl boot "$UDID"
+        xcrun simctl bootstatus "$UDID"
+
+    - name: Run tvOS tests
+      timeout-minutes: 20
+      run: make unit-test-tvos
 
     - name: Swift 6 language mode
       run: make build-swift6
