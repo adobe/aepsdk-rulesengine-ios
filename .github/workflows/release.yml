@@ -13,17 +13,17 @@ on:
 
 jobs:
   release_rules_engine:
-    runs-on: macos-13
+    runs-on: xcode-27
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
       with:
         ref: main
     - uses: maxim-lobanov/setup-xcode@v1
       with:
-        xcode-version: 15.3
+        xcode-version: '27.0'
     
     - name: Install jq
-      run: brew install jq
+      run: brew list jq || brew install jq
     
     - name: Check version in source code
       run: |
