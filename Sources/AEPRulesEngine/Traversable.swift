@@ -19,7 +19,7 @@ public protocol Traversable {
 
 extension Traversable {
     subscript(path path: [String]) -> Any? {
-        let result = path.reduce(self as Any?) {
+        path.reduce(self as Any?) {
             switch $0 {
             case is Traversable:
                 return ($0 as! Traversable).get(key: $1)
@@ -27,6 +27,5 @@ extension Traversable {
                 return nil
             }
         }
-        return result
     }
 }
