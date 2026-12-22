@@ -20,19 +20,5 @@ check-version:
 test-SPM-integration:
 	(sh ./script/test-SPM.sh)
 
-test-podspec:
-	(sh ./script/test-podspec.sh)
-
-latest-version:
-	(which jq)
-	(pod spec cat AEPRulesEngine | jq '.version' | tr -d '"')
-
-version-podspec-local:
-	(which jq)
-	(pod ipc spec AEPRulesEngine.podspec | jq '.version' | tr -d '"')
-
 version-source-code:
 	(cat ./Sources/AEPRulesEngine/RulesEngine.swift | egrep '\s*version\s*=\s*\"(.*)\"' | ruby -e "puts gets.scan(/\"(.*)\"/)[0] " | tr -d '"')
-
-pod-lint:
-	(pod lib lint --allow-warnings --verbose --swift-version=5.10)
