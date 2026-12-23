@@ -1,6 +1,5 @@
 # AEPRulesEngine
 
-[![Cocoapods](https://img.shields.io/cocoapods/v/AEPRulesEngine.svg?color=orange&label=AEPRulesEngine&logo=apple&logoColor=white)](https://cocoapods.org/pods/AEPRulesEngine)
 [![SPM](https://img.shields.io/badge/SPM-Supported-orange.svg?logo=apple&logoColor=white)](https://swift.org/package-manager/)
 [![Build](https://github.com/adobe/aepsdk-rulesengine-ios/actions/workflows/build.yml/badge.svg)](https://github.com/adobe/aepsdk-rulesengine-ios/actions/workflows/build.yml)
 [![Code Coverage](https://img.shields.io/codecov/c/github/adobe/aepsdk-rulesengine-ios/main.svg?logo=codecov)](https://codecov.io/gh/adobe/aepsdk-rulesengine-ios/branch/main)
@@ -17,21 +16,7 @@ A simple, generic, extensible Rules Engine in Swift.
 
 ## Installation
 
-### [CocoaPods](https://guides.cocoapods.org/using/using-cocoapods.html)
-```ruby
-# Podfile
-use_frameworks!
-
-target 'YOUR_TARGET_NAME' do
-    pod 'AEPRulesEngine'
-end
-```
-
-Replace `YOUR_TARGET_NAME` and then, in the `Podfile` directory, type:
-
-```bash
-$ pod install
-```
+AEPRulesEngine is distributed through Swift Package Manager only. CocoaPods is no longer supported.
 
 ### Swift Package Manager
 
@@ -90,6 +75,19 @@ Use the `evaluate` method to process `Traversable` data through the `RulesEngine
 let matchedRules = rulesEngine.evaluate(data: ["company":"adobe"])
 ```
 
+
+## Development
+
+Unit tests run from the SPM test project `TestApps/AEPRulesEngineSPMTests/AEPRulesEngineSPMTests.xcodeproj`, which uses this package from the local checkout.
+
+```bash
+make build              # build the package for iOS and tvOS
+make unit-test-ios      # run the unit tests on an iOS simulator
+make unit-test-tvos     # run the unit tests on a tvOS simulator
+make check-test-setup   # check the package manifest and test project membership
+make build-swift6       # build the sources in Swift 6 language mode
+make test-SPM-integration
+```
 
 ## Contributing
 

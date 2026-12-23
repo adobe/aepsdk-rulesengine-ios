@@ -1,5 +1,7 @@
 name: Release
 
+# AEPRulesEngine is distributed through Swift Package Manager only.
+# A release is a verified version, a git tag and a GitHub release; there is no CocoaPods artifact.
 
 on: 
   workflow_dispatch:
@@ -23,25 +25,20 @@ jobs:
     - name: Install jq
       run: brew install jq
     
-    - name: Install xcodegen
-      run: brew install xcodegen
-
-    - name: Check version in Podspec
+    - name: Check version in source code
       run: |
         set -eo pipefail
         echo Target version: ${{ github.event.inputs.tag }}
         make check-version VERSION=${{ github.event.inputs.tag }}
-    # "release-drafter" action docs -> https://github.com/marketplace/actions/release-drafter
+    - name: Build package
+      run: make build
+
     - name: SPM integration test
       run: |
         set -eo pipefail
         echo SPM integration test starts:
         make test-SPM-integration
-    - name: podspec file verification
-      run: |
-        set -eo pipefail
-        echo podspec file verification starts:
-        make test-podspec
+    # "release-drafter" action docs -> https://github.com/marketplace/actions/release-drafter
     - uses: release-drafter/release-drafter@v5
       with:
         name: v${{ github.event.inputs.tag }}
@@ -51,13 +48,3 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-    - name: Publish Pods
-      run: |
-        set -eo pipefail
-        gem install cocoapods
-        pod lib lint --allow-warnings
-        pod trunk push AEPRulesEngine.podspec --allow-warnings
-      env:
-        COCOAPODS_TRUNK_TOKEN: ${{ secrets.COCOAPODS_TRUNK_TOKEN }}
-        
-        

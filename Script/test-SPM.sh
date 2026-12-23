@@ -20,7 +20,7 @@ let package = Package(
     name: \"TestProject\",
     defaultLocalization: \"en-US\",
     platforms: [
-        .iOS("15.0"), .tvOS("15.0")
+        .iOS(.v15), .tvOS(.v15)
     ],
     products: [
         .library(
